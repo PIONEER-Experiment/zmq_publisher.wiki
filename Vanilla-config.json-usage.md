@@ -1,4 +1,4 @@
-# Default config.json:
+# Default config.json
 ```
 {
     "general-settings": {
