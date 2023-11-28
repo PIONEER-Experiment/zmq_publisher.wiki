@@ -1,0 +1,23 @@
+`{
+    "general-settings": {
+        "verbose": 2
+    },
+    "data-channels": {
+        "example-channel": {
+            "enabled": true,
+            "zmq-address": "tcp://127.0.0.1:5555",
+            "name": "EXAMPLE",
+            "publishes-per-batch": 1,
+            "publishes-ignored-after-batch": 0,
+            "num-events-in-circular-buffer": 5,
+            "processors": [
+                {
+                    "processor": "CommandProcessor",
+                    "command": "echo Hello World",
+                    "period-ms": 1000
+                }
+            ]
+        }
+    }    
+}
+`
