@@ -12,7 +12,7 @@
 ```
 `"print_line_number": (bool)` -- whether the line number is printed in error and warning messages
 
-`"print_current_time": (bool)' -- whether the current time (accurate to second) is printed in all messages
+`"print_current_time": (bool)` -- whether the current time (accurate to second) is printed in all messages
 
 `"prefix": (string)` -- the prefix printed before each message
 
