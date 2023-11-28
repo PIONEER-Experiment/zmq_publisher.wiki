@@ -22,7 +22,8 @@ Under data channels, add:
 ```
 This specified a new channel (topic) that will publish under name "ODB". It uses a custom processor "RunNumberProcessor" which runs the a command to grab the run number from MIDAS.
 
-## 2) Create a new derived class of GeneralProcessor (or CommandProcessor, which is a derived class of GeneralProcessor)
+## 2) Create a new derived class of GeneralProcessor
+You can also make a derived class of CommandProcessor, which is a derived class of GeneralProcessor.
 Placing these files in the processors directory will automatically link them after recompiling. Otherwise, you must add links to the files in CMakeLists.txt
 ### RunNumberProcessor.h
 ```
