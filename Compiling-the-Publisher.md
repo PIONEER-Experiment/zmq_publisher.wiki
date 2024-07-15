@@ -24,6 +24,7 @@ make clean
 make -j$(nproc)
 make install -j$(nproc)
 ```
+Leave the prefixes blank and run as a superuser (using `sudo`) for a system wide installation
 ### cppzmq
 ```
 git clone https://github.com/zeromq/cppzmq.git
@@ -35,9 +36,24 @@ make clean
 make -j$(nproc)
 make install -j$(nproc)
 ```
+Leave the prefixes blank and run as a superuser (using `sudo`) for a system wide installation
 
 # Building and running the publisher
 In the publisher root directory:
+
+## Setup environment
+Depending on where you installed zeromq and cppzmq, you can try skipping this step and immediately building the publisher. Otherwise, you may need to setup the environment for cmake to know where some dependencies are.
+```
+cd environment_setup
+./detect_environment.sh
+```
+This will attempt to find the paths and write them to `environment_variables.txt`; For the main branch you only need `ZEROMQ_ROOT` and `CPPZMQ_ROOT`. If the environment detection does not find them, fill them in with the appropriate directories `/path/to/installation/directory_zmq` and `/path/to/installation/directory_cppzmq` respectively.
+
+```
+source ./setup_environment.sh
+```
+
+
 ## Building the publisher
 ```
 mkdir build
