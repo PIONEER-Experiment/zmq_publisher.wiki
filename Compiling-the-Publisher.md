@@ -51,6 +51,7 @@ This will attempt to find the paths and write them to `environment_variables.txt
 
 ```
 source ./setup_environment.sh
+cd ..
 ```
 
 
