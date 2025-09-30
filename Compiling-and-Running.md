@@ -31,19 +31,42 @@ You must have the following installed on your system:
     sudo dnf install zeromq-devel
     ```
 
-### MIDAS
+## Environment Setup
 
-Publisher requires a working **MIDAS** installation. Set the environment variable `MIDASSYS` to point to the root of your MIDAS installation:
+Before building, ensure `MIDASSYS` is set. In principle, this is the only environment variable you need set. You can either export it manually:
 
 ```bash
-export MIDASSYS=/path/to/midas
+export MIDASSYS=/path/to/midas/install
 ```
 
-Ensure `${MIDASSYS}/include` and `${MIDASSYS}/lib` exist.
+or let the detection script try to configure it (this doesn't always work well):
 
-If unset, the build will fail with a clear error.
+```bash
+cd scripts/environment
+./detect_environment.sh
+source .env
+cd ../..
+```
+
+The script will:
+
+* Search for a MIDAS installation and set `MIDASSYS`.
+* Search for an `exptab` file and set `MIDAS_EXPTAB` and `MIDAS_EXPT_NAME`.
+* List candidate install paths for **ZeroMQ** and **cppzmq**, but will not set them automatically. If needed, add to `.env` manually. This should only be needed for local installs of ZeroMQ.
+
+  ```bash
+  export ZEROMQ_ROOT=/path/to/zeromq
+  export CPPZMQ_ROOT=/path/to/cppzmq
+  ```
+
+Then source the `.env` file before running `./scripts/build.sh`:
+
+```bash
+source scripts/environment/.env
+```
 
 ---
+
 
 ## Dependency Management
 
