@@ -84,11 +84,7 @@ The [`minimal`](https://github.com/PIONEER-Experiment/zmq_publisher/tree/minimal
 * No `MidasEventProcessor` or `MidasOdbProcessor`.
 * Purely pipeline-driven data publishing, no dependency on MIDAS libraries or ODB.
 
-This is useful when:
-
-* Testing pipeline logic without a live MIDAS experiment.
-* Building on systems without MIDAS installed.
-* Cross-compiling where MIDAS libraries are not available.
+This branch is a place to start development for non MIDAS use cases.
 
 ---
 
