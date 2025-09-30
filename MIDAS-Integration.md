@@ -38,8 +38,7 @@ This script will:
 
 * Try to locate a MIDAS installation (`MIDASSYS`).
 * Optionally find an `exptab` file (`MIDAS_EXPTAB`, `MIDAS_EXPT_NAME`).
-* Always set `UNPACKER_PATH` for local pipeline plugins.
-* List candidate paths for **ZeroMQ** and **cppzmq** (manual if non-system-wide).
+* List candidate paths for **ZeroMQ** and **cppzmq** (for manual setups if not using a system wide install).
 
 ---
 
@@ -158,5 +157,53 @@ Here’s an example `config.json` excerpt using MIDAS processors:
   }
 }
 ```
+
+---
+
+## Explanation of `midas_receiver_config`
+
+The `midas_receiver_config` object controls how the `MidasReceiver` connects to and retrieves data from MIDAS.
+
+```json
+"midas_receiver_config": {
+  "client-name": "MidasEventPublisher",
+  "event-id": -1,
+  "get-all": false,
+  "buffer-size": 1000,
+  "yield-timeout-ms": 1,
+  "num-events-per-retrieval": 1
+}
+```
+
+### Settings
+
+* **`client-name`**
+  String name used when connecting to MIDAS as a client. Appears in MIDAS status and logs.
+  *Default:* `"MidasEventProcessor"` (if not set).
+
+* **`event-id`**
+  Numeric filter for which event ID to subscribe to.
+  *`-1`* means subscribe to **all events**.
+  *Any non-negative value* means subscribe to only that event type.
+
+* **`get-all`**
+  Boolean flag controlling buffer retrieval mode:
+  *`true`* → fetch all events (blocking read, may accumulate backlog).
+  *`false`* → non-blocking read (skip if no event is available).
+
+* **`buffer-size`**
+  Maximum number of events/messages/transitions to keep in the local receiver buffer.
+  Once full, the oldest entries are dropped.
+  Prevents unbounded memory growth if events arrive faster than processing.
+
+* **`yield-timeout-ms`**
+  Timeout (in milliseconds) for each `cm_yield()` call inside MIDAS event loop.
+  Controls how often the receiver thread wakes to check for events, messages, or transitions.
+  Lower values = more responsive, higher CPU load.
+
+* **`num-events-per-retrieval`**
+  Maximum number of events to return to the processor on each polling cycle.
+  Helps control processing batch size and latency.
+  Typical value is `1` for real-time pipelines, larger values for batch processing.
 
 ---
