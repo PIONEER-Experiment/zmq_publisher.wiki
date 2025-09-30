@@ -1,7 +1,7 @@
 
 # Publisher Build and Run Guide
 
-The **publisher** application is a top-level executable built on the [[analysis_pipeline](https://github.com/jaca230/analysis_pipeline)](https://github.com/jaca230/analysis_pipeline) framework. It publishes MIDAS events over ZeroMQ for downstream consumers.
+The **publisher** application is a top-level executable built on the [analysis_pipeline](https://github.com/jaca230/analysis_pipeline) framework. It publishes MIDAS events over ZeroMQ for downstream consumers.
 
 ---
 
@@ -70,7 +70,7 @@ source scripts/environment/.env
 
 ## Dependency Management
 
-All project dependencies are managed automatically via [[CPM.cmake](https://github.com/cpm-cmake/CPM.cmake)](https://github.com/cpm-cmake/CPM.cmake).
+All project dependencies are managed automatically via [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake).
 This includes:
 
 * cppzmq (header-only)
