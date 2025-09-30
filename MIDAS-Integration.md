@@ -22,7 +22,7 @@ If `MIDASSYS` is not set at configure time, the build will fail.
 ### Example setup
 
 ```bash
-export MIDASSYS=/home/pioneer/packages/midas
+export MIDASSYS=/path/to/midas/installation
 ```
 
 You can also run the auto-detection helper:
