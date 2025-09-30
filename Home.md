@@ -17,41 +17,58 @@ The framework manages:
 
 ## Architecture Overview
 
-```
-          +--------------------+
-          |   Config (JSON)    |
-          +--------------------+
-                     |
-                     v
-         +------------------------+
-         | DataChannelManager      |
-         +------------------------+
-           |         |         |
-           v         v         v
-     +---------+ +---------+ +---------+
-     | Channel | | Channel | | Channel |
-     +---------+ +---------+ +---------+
-          |           |           |
-      +--------+   +--------+   +--------+
-      |Buffer  |   |Buffer  |   |Buffer  |
-      +--------+   +--------+   +--------+
-          |           |           |
-      +----------+ +----------+ +----------+
-      |Processor | |Processor | |Processor |
-      +----------+ +----------+ +----------+
-                     |
-                     v
-              +--------------+
-              | Transmitter  |
-              +--------------+
-```
+This application is **single threaded**. Thus, operations for each channel are scheduled.
 
-* **Processors** (e.g., `CommandProcessor`, `MidasEventProcessor`, `MidasOdbProcessor`) generate outputs.
-* **DataChannelProcessesManager** executes processors and stores their outputs in a **DataBuffer**.
-* **DataChannel** manages publish cadence, event limits, and flow control.
-* **DataTransmitterManager** binds ZeroMQ sockets and pushes channel outputs to subscribers.
-* **SignalHandler** ensures safe shutdown.
-* **LoggerConfig** centralizes logging via `spdlog`.
+<img width="2017" height="1367" alt="mermaid-diagram-2025-09-30-025419" src="https://github.com/user-attachments/assets/4385e437-ced5-4ae3-9fc0-990ba5cf6ca6" />
+
+* **DataChannelManager**
+
+  * Top-level coordinator.
+  * Owns and manages multiple `DataChannel` instances.
+  * Schedules operations for each channel.
+
+* **DataChannel**
+
+  * Represents one logical data stream.
+  * Owns its own processors (`DataChannelProcessesManager`) and a buffer (`DataBuffer`).
+  * Publishes serialized messages to its `DataTransmitter`.
+
+* **DataChannelProcessesManager**
+
+  * Internal manager for all processors attached to a channel.
+  * Coordinates multiple `GeneralProcessor` instances.
+  * Defines how data flows through processors before reaching the buffer.
+
+* **GeneralProcessor**
+
+  * Abstract processing unit.
+  * Takes input (raw events, packets, etc.) and produces serialized output.
+  * Plug-in style: different processors implement different transformations.
+
+* **DataBuffer**
+
+  * Temporary storage for serialized output produced by processors.
+  * Provides messages back to the `DataChannel`.
+  * Ensures decoupling between processing and publishing. I.e. this allows publishing and processing to occur on different schedules.
+
+* **DataTransmitter**
+
+  * Encapsulates a PUB socket used to publish messages.
+  * Created and configured by the `DataTransmitterManager`.
+  * Receives messages from the channel and forwards to ZMQ.
+
+* **DataTransmitterManager**
+
+  * Factory/registry for `DataTransmitter` instances.
+  * Responsible for setting up ZMQ sockets, endpoints, and publishing rules.
+
+* **ZMQ Socket**
+
+  * The actual ZeroMQ PUB socket.
+  * Owned by `DataTransmitter`.
+  * Broadcasts serialized messages to all subscribers.
+
+
 
 ---
 
