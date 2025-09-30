@@ -130,11 +130,15 @@ Managed by `JsonManager`:
 
 ### Logging
 
-* Configurable via JSON.
-* Uses `spdlog` (console + file sinks).
-* Verbosity levels: warn / info / debug.
+* Configured entirely via JSON.
+* Implemented using **spdlog** with both console and rolling file sinks.
+* Key fields in the example:
 
----
+  * **name**: logger identifier (`Midas_Publisher_Logger`).
+  * **level**: minimum severity (`trace`, `debug`, `info`, `warn`, `error`).
+  * **pattern**: output format string (`[%Y-%m-%d %H:%M:%S.%e] [%n] [%^%l%$] %v`).
+  * **console**: toggle console logging, with optional ANSI colors.
+
 
 ## MIDAS Integration
 
