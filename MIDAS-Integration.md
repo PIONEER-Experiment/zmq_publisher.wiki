@@ -93,6 +93,8 @@ This branch is a place to start development for non MIDAS use cases.
 * **Use `main` branch** if you are running inside a MIDAS environment (beam test, DAQ machine, nearline monitoring).
 * **Use `minimal` branch** if you only need the publisher framework and don’t want to install or configure MIDAS.
 
+There are other branches with more specific use cases one can browse, but these two are the best starting points.
+
 ---
 
 ## Configuration Example
