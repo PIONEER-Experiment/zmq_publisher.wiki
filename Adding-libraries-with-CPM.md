@@ -1,7 +1,7 @@
 
 # Configuring CPM Dependencies
 
-The publisher uses [**[CPM.cmake](https://github.com/cpm-cmake/CPM.cmake)**](https://github.com/cpm-cmake/CPM.cmake) to automatically fetch, configure, and build dependencies at configure time.
+The publisher uses [CPM.cmake](https://github.com/cpm-cmake/CPM.cmake) to automatically fetch, configure, and build dependencies at configure time.
 This ensures reproducible builds and removes the need to manually install most libraries.
 
 All dependency configuration lives in:
