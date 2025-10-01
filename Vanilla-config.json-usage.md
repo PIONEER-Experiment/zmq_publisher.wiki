@@ -1,5 +1,5 @@
 # Default config.json
-```
+```json
 {
     "general-settings": {
         "verbose": 2
@@ -25,7 +25,7 @@
 ```
 # Breakdown
 ## General Settings
-```
+```json
 "general-settings": {
     "verbose": 2
 },
@@ -42,7 +42,7 @@ Only one entry in general-settings by default:
 NOTE: This works **in conjunction** with spdlog. These are effectively finer levels of debug print when spdlog logging level is set to debug or higher.
 
 ## Data Channels
-```
+```json
 "data-channels": {
      "example-channel": { ...
      }
@@ -50,7 +50,7 @@ NOTE: This works **in conjunction** with spdlog. These are effectively finer lev
 ```
 Acts as a list of channels (or topics). Each distinct topic needs one of these.
 ## Data Channel Settings
-```
+```json
       "example-channel": {
             "enabled": true,
             "zmq-address": "tcp://127.0.0.1:5555",
@@ -80,7 +80,7 @@ Acts as a list of channels (or topics). Each distinct topic needs one of these.
 `"num-events-in-circular-buffer": (int)` -- Length of the circular buffer array. Processors add to the circular buffer.
 
 ### Processors
-```
+```json
             "processors": [
                 {
                     "processor": "CommandProcessor",
