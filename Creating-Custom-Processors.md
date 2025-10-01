@@ -4,7 +4,7 @@ The publisher allows for custom processors to be written in C++. These processor
 # Step-By-Step Example
 ## 1) Adding to config.json
 Under data channels, add:
-```
+```json
          "odb-channel": {
             "enabled": true,
             "zmq-address": "tcp://127.0.0.1:5555",
@@ -26,7 +26,7 @@ This specified a new channel (topic) that will publish under name "ODB". It uses
 You can also make a derived class of CommandProcessor, which is a derived class of GeneralProcessor.
 Placing these files in the processors directory will automatically link them after recompiling. Otherwise, you must add links to the files in CMakeLists.txt
 ### RunNumberProcessor.h
-```
+```cpp
 #ifndef RUNNUMBERPROCESSOR_H
 #define RUNNUMBERPROCESSOR_H
 
@@ -46,7 +46,7 @@ private:
 ```
 Notice we must override `getProcessedOutput()` if we want custom implimentation. Other methods of GeneralProcessor or CommandProcessor can be overridden as well.
 ### RunNumberProcessor.cpp
-```
+```cpp
 #include "RunNumberProcessor.h"
 #include "ProjectPrinter.h"
 #include <iostream>
@@ -103,7 +103,7 @@ Here, since the RunNumberProcessor is derived from CommandProcessor, the "comman
 
 ## 3) Register the processor in main.cpp
 In main.cpp there is a function you can edit:
-```
+```cpp
 void registerProcessors(nlohmann::json config) {
     int verbose = config["general-settings"]["verbose"].get<int>();
 
