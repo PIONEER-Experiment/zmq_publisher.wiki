@@ -39,6 +39,8 @@ Only one entry in general-settings by default:
 * 2 -- output truncated published message
 * 3 -- output full published message
 
+NOTE: This works **in conjunction** with spdlog. These are effectively finer levels of debug print when spdlog logging level is set to debug or higher.
+
 ## Data Channels
 ```
 "data-channels": {
