@@ -5,6 +5,7 @@ The **publisher** application is a top-level executable built on the [analysis_p
 
 ---
 
+
 ## Prerequisites
 
 ### System Packages
@@ -30,6 +31,19 @@ You must have the following installed on your system:
     ```bash
     sudo dnf install zeromq-devel
     ```
+
+## Cloning the Repository
+
+Clone the official repository from GitHub:
+
+```bash
+git clone https://github.com/PIONEER-Experiment/zmq_publisher.git
+cd zmq_publisher
+```
+
+This will give you the full source tree, including scripts for building and running.
+
+---
 
 ## Environment Setup
 
